@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { PRODUCTS } from '../data/products';
 import { money } from '../utils/format';
+import './wip.css';
 
 export default function ProductDetail() {
   const { id } = useParams();

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { PRODUCTS, CATEGORIES, MATERIALS } from '../data/products';
+import './wip.css';
 
 const categories = [{key:'', name:'Todas'}, ...Object.values(CATEGORIES)];
 const materials  = [{key:'', name:'Todos'}, ...MATERIALS];

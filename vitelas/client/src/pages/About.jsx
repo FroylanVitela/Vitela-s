@@ -1,229 +1,221 @@
 import { Link } from 'react-router-dom';
-import logoVitelas from '../assets/vitela-logo-red.png';
+import Icon from '../components/Icon';
+import WhatsAppLink from '../components/WhatsAppLink';
+import usePageTitle from '../hooks/usePageTitle';
+import ilustracion from '../assets/ilustraciones/nosotros.svg';
+// Técnicas: trabajos reales de Vitela's
+import fotoDtf from '../assets/trabajo-playera-azteca.webp';
+import fotoSublimacion from '../assets/hero-taza-color.webp';
+// Productos y promesa: fotos de banco provisionales (CC0, ver media/originales/stock/CREDITOS.md)
+import fotoPlayeras from '../assets/categoria-playeras.webp';
+import fotoSudaderas from '../assets/categoria-sudaderas.webp';
+import fotoTazas from '../assets/categoria-tazas.webp';
+import fotoTermos from '../assets/categoria-accesorios.webp';
+import fotoLlaveros from '../assets/producto-llaveros.webp';
+import fotoKits from '../assets/producto-kits.webp';
+import fotoCalidad from '../assets/promesa-calidad.webp';
+import fotoComunicacion from '../assets/promesa-comunicacion.webp';
+import fotoConfianza from '../assets/promesa-confianza.webp';
+
+const STATS = [
+  { number: '5+', label: 'Años de experiencia' },
+  { number: '1000+', label: 'Clientes satisfechos' },
+  { number: '5000+', label: 'Productos entregados' },
+];
+
+const TECHNIQUES = [
+  {
+    icon: 'printer',
+    photo: fotoDtf,
+    title: 'Impresión DTF',
+    text: 'Direct to Film: el diseño se transfiere directamente a la tela. Ideal para playeras y sudaderas.',
+    points: [
+      'Colores vibrantes y precisos',
+      'Resiste múltiples lavadas',
+      'Funciona en cualquier color de tela',
+      'Suave al tacto',
+    ],
+  },
+  {
+    icon: 'droplet',
+    photo: fotoSublimacion,
+    // Producto sin fondo: se muestra completo, no recortado
+    product: true,
+    title: 'Sublimación',
+    text: 'La tinta se fusiona con el recubrimiento del producto. Ideal para tazas, termos y accesorios.',
+    points: [
+      'Diseños en toda la superficie',
+      'Colores que no se desgastan',
+      'Perfecta para fotografías',
+      'Acabado de alta calidad',
+    ],
+  },
+];
+
+const PRODUCTS = [
+  { icon: 'shirt', photo: fotoPlayeras, title: 'Playeras', text: 'Con técnica DTF o sublimadas, en varios colores y tallas.' },
+  { icon: 'hoodie', photo: fotoSudaderas, title: 'Sudaderas', text: 'Con capucha o lisas. Ideales para eventos, familias y empresas.' },
+  { icon: 'mug', photo: fotoTazas, title: 'Tazas', text: 'Sublimadas a todo color. El regalo que nunca falla.' },
+  { icon: 'bottle', photo: fotoTermos, title: 'Termos y botellas', text: 'De acero y aluminio, con tu diseño.' },
+  { icon: 'key', photo: fotoLlaveros, title: 'Llaveros', text: 'Llaveros, placas y destapadores en cualquier forma.' },
+  { icon: 'gift', photo: fotoKits, title: 'Kits de regalo', text: 'Paquetes para bodas, XV años, eventos corporativos y más.' },
+];
+
+const STEPS = [
+  { icon: 'whatsapp', title: 'Contáctanos', text: 'Escríbenos por WhatsApp con tu idea o diseño y te orientamos.' },
+  { icon: 'palette', title: 'Revisa tu diseño', text: 'Te enviamos una muestra digital para que la apruebes.' },
+  { icon: 'coins', title: 'Anticipo del 50%', text: 'Confirma tu pedido por transferencia o en efectivo.' },
+  { icon: 'printer', title: 'Producción', text: 'Fabricamos tu pedido en 1 a 5 días, según la cantidad.' },
+  { icon: 'delivered', title: 'Entrega', text: 'Recoge en taller sin costo o recibe a domicilio. Liquidas al recibir.' },
+];
+
+const VALUES = [
+  { icon: 'shield', photo: fotoCalidad, title: 'Calidad', text: 'Revisamos cada producto antes de entregarlo.' },
+  { icon: 'chat', photo: fotoComunicacion, title: 'Comunicación', text: 'Te mantenemos al tanto en cada etapa y respondemos rápido.' },
+  { icon: 'heart', photo: fotoConfianza, title: 'Confianza', text: 'Solo pedimos el 50% de anticipo. El resto, al recibir tu pedido.' },
+];
+
+// Tarjeta con foto arriba e ícono "colgando" entre la foto y el texto
+// (mismo diseño que las categorías del inicio).
+function PhotoCard({ photo, product, icon, title, text, children }) {
+  return (
+    <div className="card category-card">
+      <div className={`category-photo ${product ? 'is-product' : ''}`}>
+        <img src={photo} alt="" loading="lazy" decoding="async" width="720" height="480" />
+      </div>
+      <div className="category-body">
+        <span className="category-icon"><Icon name={icon} size={18} /></span>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export default function About() {
+  usePageTitle('Nosotros');
+
   return (
-    <main className="about-page">
-      {/* HEADER */}
-      <section className="about-hero">
-        <div className="about-hero-content">
-          <span className="about-badge">Nuestra Historia</span>
-          <h1>Vitela's: Regalos con alma</h1>
-          <p className="about-subtitle">
-            Un negocio familiar nacido en Aguascalientes, México, con la misión de 
-            crear regalos personalizados que conectan momentos especiales.
-          </p>
-        </div>
-        <div className="about-hero-visual">
-          <img src={logoVitelas} alt="Vitela's Logo" />
-        </div>
-      </section>
-
-      {/* NUESTRA HISTORIA */}
-      <section className="about-section">
-        <div className="about-section-grid">
-          <div className="about-text">
-            <h2>Cómo empezó todo</h2>
-            <p>
-              <strong>Vitela's</strong> nació de una idea simple: hacer que cada regalo sea especial. 
-              Comenzamos en el corazón de Aguascalientes, con la convicción de que 
-              los detalles pequeños hacen las diferencias más grandes.
-            </p>
-            <p>
-              Lo que empezó como un pequeño taller hoy es un espacio donde cada 
-              producto lleva horas de dedicación, creatividad y amor por el trabajo bien hecho.
+    <main>
+      <section className="page-hero">
+        <div className="container split">
+          <div>
+            <p className="eyebrow">Nuestra historia</p>
+            <h1>Regalos con alma</h1>
+            <p className="lead">
+              Somos un negocio familiar de Aguascalientes, México. Creamos regalos
+              personalizados para los momentos que importan.
             </p>
           </div>
-          <div className="about-stats">
-            <div className="stat-item">
-              <span className="stat-number">5+</span>
-              <span className="stat-label">Años de experiencia</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">1000+</span>
-              <span className="stat-label">Clientes satisfechos</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">5000+</span>
-              <span className="stat-label">Productos entregados</span>
-            </div>
-          </div>
+          <img
+            className="hero-illustration"
+            src={ilustracion}
+            alt=""
+            width="1024"
+            height="768"
+          />
         </div>
       </section>
 
-      {/* SERVICIOS DETALLADOS */}
-      <section className="about-section alt-bg">
-        <div className="about-section-content">
-          <h2>¿A qué nos dedicamos?</h2>
-          <p className="section-desc">
-            Especializamos en personalización de productos mediante dos técnicas principales:
+      <section className="section">
+        <div className="container narrow">
+          <h2>Cómo empezó todo</h2>
+          <p className="prose">
+            <strong>Vitela’s</strong> nació de una idea simple: que cada regalo sea especial.
+            Comenzamos en el corazón de Aguascalientes, convencidos de que los pequeños
+            detalles hacen las grandes diferencias.
           </p>
-          
-          <div className="tech-cards">
-            <div className="tech-card">
-              <div className="tech-icon">🖨️</div>
-              <h3>Impresión DTF</h3>
-              <p>
-                Direct to Film (DTF) ofrece durabilidad excepcional y colores vibrantes 
-                en playeras y sudaderas. El diseño se transfiere directamente al textil 
-                con resistencia a múltiples lavadas.
-              </p>
-              <ul>
-                <li>✓ Colores vibrantes y precisos</li>
-                <li>✓ Alta durabilidad</li>
-                <li>✓ Compatible con cualquier color de tela</li>
-                <li>✓ Suave al tacto</li>
-              </ul>
-            </div>
-            
-            <div className="tech-card">
-              <div className="tech-icon">🎨</div>
-              <h3>Sublimación</h3>
-              <p>
-                La sublimación permite crear diseños full color en tazas, vasos, 
-                bottles y accesorios. La tinta se fusiona con el recubrimiento 
-                del producto para resultados que duran.
-              </p>
-              <ul>
-                <li>✓ Diseños en toda la superficie</li>
-                <li>✓ Colores que no se gastan</li>
-                <li>✓ Ideal para fotografías e imágenes complejas</li>
-                <li>✓ Acabado de alta calidad</li>
-              </ul>
-            </div>
+          <p className="prose">
+            Lo que empezó como un pequeño taller hoy es un espacio donde cada producto lleva
+            dedicación, creatividad y gusto por el trabajo bien hecho.
+          </p>
+          <dl className="stats">
+            {STATS.map((s) => (
+              <div key={s.label} className="stat">
+                <dt>{s.label}</dt>
+                <dd>{s.number}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="section section-alt">
+        <div className="container">
+          <header className="section-head">
+            <h2>¿A qué nos dedicamos?</h2>
+            <p>Nos especializamos en personalizar productos con dos técnicas.</p>
+          </header>
+          <div className="grid grid-2">
+            {TECHNIQUES.map((t) => (
+              <PhotoCard key={t.title} {...t}>
+                <ul className="check-list is-stacked">
+                  {t.points.map((p) => (
+                    <li key={p}><Icon name="check" size={16} /> {p}</li>
+                  ))}
+                </ul>
+              </PhotoCard>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* PRODUCTOS */}
-      <section className="about-section">
-        <div className="about-section-content">
-          <h2>Lo que creamos</h2>
-          
-          <div className="products-grid">
-            <div className="product-item">
-              <span className="product-icon">👕</span>
-              <h3>Playeras</h3>
-              <p>Camisetas personalizadas con técnica DTF. Disponible en múltiples colores y tallas.</p>
-            </div>
-            
-            <div className="product-item">
-              <span className="product-icon">🧥</span>
-              <h3>Sudaderas</h3>
-              <p>Sweatshirts y Hoodies con tu diseño. Ideales para eventos, familias y empresas.</p>
-            </div>
-            
-            <div className="product-item">
-              <span className="product-icon">☕</span>
-              <h3>Tazas</h3>
-              <p>Tazas sublimadas full color. El regalo perfecto para cualquier ocasión.</p>
-            </div>
-            
-            <div className="product-item">
-              <span className="product-icon">🍶</span>
-              <h3>Botellas</h3>
-              <p>Botellas térmicas y vasos sublimados. Mantienen tus bebidas a temperatura ideal.</p>
-            </div>
-            
-            <div className="product-item">
-              <span className="product-icon">🔑</span>
-              <h3>Llaveros</h3>
-              <p>Llaveros y placas de acero personalizados. Detalles que duran para siempre.</p>
-            </div>
-            
-            <div className="product-item">
-              <span className="product-icon">🎁</span>
-              <h3>Kits Regalo</h3>
-              <p>Paquetes personalizados parabodas, quinceañeras, eventos corporativos y más.</p>
-            </div>
+      <section className="section">
+        <div className="container">
+          <header className="section-head">
+            <h2>Lo que creamos</h2>
+          </header>
+          <div className="grid grid-3 keep-2">
+            {PRODUCTS.map((p) => (
+              <PhotoCard key={p.title} {...p} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* PROCESO */}
-      <section className="about-section alt-bg">
-        <div className="about-section-content">
-          <h2>¿Cómo trabajamos?</h2>
-          
-          <div className="process-steps">
-            <div className="process-step">
-              <div className="step-number">01</div>
-              <div className="step-content">
-                <h3>Contáctanos</h3>
-                <p>Escríbenos por WhatsApp con tu idea o diseño. Te orientamos sobre las mejores opciones.</p>
-              </div>
-            </div>
-            
-            <div className="process-step">
-              <div className="step-number">02</div>
-              <div className="step-content">
-                <h3>Revisión del diseño</h3>
-                <p>Te enviamos una muestra digital para que approves el diseño antes de producir.</p>
-              </div>
-            </div>
-            
-            <div className="process-step">
-              <div className="step-number">03</div>
-              <div className="step-content">
-                <h3>Anticipo del 50%</h3>
-                <p>Para confirmar el pedido y comenzar la producción. Aceptamos transferencia o pago en efectivo.</p>
-              </div>
-            </div>
-            
-            <div className="process-step">
-              <div className="step-number">04</div>
-              <div className="step-content">
-                <h3>Producción</h3>
-                <p>Tu pedido se fabrica con cuidado. Tiempo estimado: 1-5 días según cantidad.</p>
-              </div>
-            </div>
-            
-            <div className="process-step">
-              <div className="step-number">05</div>
-              <div className="step-content">
-                <h3>Entrega</h3>
-                <p>Retira en taller sin costo o recibe en domicilio con envío adicional. Pagas el resto al recibir.</p>
-              </div>
-            </div>
+      <section className="section section-alt">
+        <div className="container">
+          <header className="section-head">
+            <h2>¿Cómo trabajamos?</h2>
+          </header>
+          <ol className="steps">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="step">
+                <span className="step-icon">
+                  <Icon name={s.icon} size={28} />
+                  <span className="step-number" aria-label={`Paso ${i + 1}`}>{i + 1}</span>
+                </span>
+                <div className="step-body">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <header className="section-head">
+            <h2>Nuestra promesa</h2>
+          </header>
+          <div className="grid grid-3">
+            {VALUES.map((v) => (
+              <PhotoCard key={v.title} {...v} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* VALORES */}
-      <section className="about-section">
-        <div className="about-section-content centered">
-          <h2>Nuestra promesa</h2>
-          
-          <div className="values-grid">
-            <div className="value-item">
-              <span className="value-icon">❤️</span>
-              <h3>Calidad</h3>
-              <p>Cada producto pasa por un control de calidad riguroso antes de entregarse.</p>
-            </div>
-            
-            <div className="value-item">
-              <span className="value-icon">🎯</span>
-              <h3>Comunicación</h3>
-              <p>Te mantenemos informado en cada etapa del proceso. Respondemos rápido.</p>
-            </div>
-            
-            <div className="value-item">
-              <span className="value-icon">🤝</span>
-              <h3>Confianza</h3>
-              <p>Anticipo del 50% solo para cubrir materiales. El resto al recibir tu pedido.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA FINAL */}
-      <section className="about-cta">
-        <div className="about-cta-content">
+      <section className="cta-band">
+        <div className="container">
           <h2>¿Listo para crear algo especial?</h2>
-          <p>Estamos listos para hacer realidad tu idea. ¡Escríbenos!</p>
-          <div className="about-cta-buttons">
-            <Link to="/catalog" className="btn-cta-primary">Ver Catálogo</Link>
-            <Link to="/contact" className="btn-cta-secondary">Contactar por WhatsApp</Link>
+          <p>Cuéntanos tu idea y la hacemos realidad.</p>
+          <div className="btn-row is-center">
+            <WhatsAppLink className="btn btn-primary">Cotizar por WhatsApp</WhatsAppLink>
+            <Link to="/catalog" className="btn btn-outline-light">Ver catálogo</Link>
           </div>
         </div>
       </section>

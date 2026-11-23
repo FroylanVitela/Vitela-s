@@ -1,30 +1,50 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Home from './pages/Home';
-import About from './pages/About';
-import ProvisionalCatalog from './pages/ProvisionalCatalog';
-import ProductDetail from './pages/ProductDetail';
-import SizeGuides from './pages/SizeGuides';
-import Contact from './pages/Contact';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import './theme.css';
 import './App.css';
 import Navbar from './components/NavBar';
+import Footer from './components/Footer';
+import WhatsAppButton from './components/WhatsAppButton';
+import ChatBot from './components/ChatBot';
+import Home from './pages/Home';
+
+// El inicio se carga de inmediato; el resto de páginas solo cuando se visitan.
+const About = lazy(() => import('./pages/About'));
+const ProvisionalCatalog = lazy(() => import('./pages/ProvisionalCatalog'));
+const SizeGuides = lazy(() => import('./pages/SizeGuides'));
+const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+// Al cambiar de página, volver al inicio del scroll.
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
+      <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/catalog" element={<ProvisionalCatalog />} />
-        <Route path="/product/:id" element={<ProductDetail />} />
-        <Route path="/size-guides" element={<SizeGuides />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-
-      <footer className="footer">
-        <span>© {new Date().getFullYear()} Vitela’s · Personaliza tu mundo · Todos los derechos reservados.</span>
-      </footer>
+      <div id="contenido" className="page">
+        <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/catalog" element={<ProvisionalCatalog />} />
+            <Route path="/size-guides" element={<SizeGuides />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </div>
+      <Footer />
+      <WhatsAppButton />
+      <ChatBot />
     </BrowserRouter>
   );
 }

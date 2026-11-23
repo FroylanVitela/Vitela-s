@@ -1,50 +1,76 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import './Catalog.css';
+import { useEffect, useState } from 'react';
+import Icon from '../components/Icon';
+import WhatsAppLink from '../components/WhatsAppLink';
+import usePageTitle from '../hooks/usePageTitle';
+import ilustracion from '../assets/ilustraciones/catalogo.svg';
+
+// Catálogo provisional: muestra el PDF que está en public/catalog.pdf.
+// Para actualizarlo, reemplaza ese archivo (mismo nombre).
+const PDF_PATH = '/catalog.pdf';
+const PDF_DOWNLOAD_NAME = 'Catalogo-Vitelas.pdf';
+
+// Los celulares no muestran bien un PDF incrustado: ahí solo se ofrecen los botones
+// para abrirlo o descargarlo; el visor incrustado aparece únicamente en escritorio.
+const DESKTOP_QUERY = '(min-width: 900px) and (pointer: fine)';
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia(DESKTOP_QUERY).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_QUERY);
+    const onChange = (e) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return isDesktop;
+}
 
 export default function ProvisionalCatalog() {
-  useEffect(() => {
-    document.title = 'Catálogo - Vitela\'s';
-  }, []);
+  usePageTitle('Catálogo');
+  const isDesktop = useIsDesktop();
 
-  // El PDF público esperado
-  const pdfPath = '/catalog.pdf';
-  const [pdfExists, setPdfExists] = useState(null);
-
-  useEffect(() => {
-    let mounted = true;
-    // Verificar si el PDF público está disponible
-    fetch(pdfPath, { method: 'HEAD' })
-      .then(res => {
-        if (mounted) setPdfExists(res.ok);
-      })
-      .catch(() => {
-        if (mounted) setPdfExists(false);
-      });
-    return () => { mounted = false; };
-  }, []);
-
-  // Ruta detectada en el repo: si tu PDF está en /docs, este es el archivo encontrado
-  const repoDocsPath = "/docs/Catalogo Vitela's 2025.pdf";
-
-return (
-    <>
-      <div style={{padding:'1rem',textAlign:'center',fontSize:14,color:'#666',background:'#f9f9f9'}}>
-        <a href={pdfPath} download style={{marginRight:16}}>⬇ Descargar catálogo</a>
-        <Link to="/">← Volver al inicio</Link>
-      </div>
-      <div style={{position:'fixed',inset:0,zIndex:999}}>
-        {pdfExists === true && (
-          <iframe src={pdfPath} title="Catálogo PDF" style={{width:'100%',height:'100%',border:'none'}} />
-        )}
-        {pdfExists === false && (
-          <div style={{padding:'2rem',textAlign:'center'}}>
-            <p>No se encontró <strong>/catalog.pdf</strong> en el servidor.</p>
-            <p>Coloca el PDF en <code>vitelas/client/public/catalog.pdf</code>.</p>
+  return (
+    <main>
+      <section className="page-hero is-compact">
+        <div className="container split">
+          <div>
+            <p className="eyebrow">Productos y precios</p>
+            <h1>Catálogo</h1>
+            <p className="lead">
+              Consulta todos nuestros productos y precios por mayoreo y menudeo. ¿Ya sabes qué
+              quieres? Escríbenos y te cotizamos.
+            </p>
+            <div className="btn-row">
+              <a className="btn btn-primary" href={PDF_PATH} target="_blank" rel="noopener noreferrer">
+                <Icon name="external" size={18} /> Abrir catálogo
+              </a>
+              <a className="btn btn-outline" href={PDF_PATH} download={PDF_DOWNLOAD_NAME}>
+                <Icon name="download" size={18} /> Descargar PDF
+              </a>
+              <WhatsAppLink
+                className="btn btn-ghost"
+                message="Hola Vitela’s 👋, vi su catálogo y me gustaría una cotización."
+              >
+                Cotizar
+              </WhatsAppLink>
+            </div>
           </div>
-        )}
-        {pdfExists === null && <p style={{textAlign:'center',marginTop:'2rem'}}>Cargando catálogo…</p>}
-      </div>
-    </>
+          <img
+            className="hero-illustration is-desktop-only"
+            src={ilustracion}
+            alt=""
+            width="1024"
+            height="768"
+          />
+        </div>
+      </section>
+
+      {isDesktop && (
+        <section className="section is-tight">
+          <div className="container">
+            <iframe className="pdf-frame" src={PDF_PATH} title="Catálogo Vitela’s en PDF" />
+          </div>
+        </section>
+      )}
+    </main>
   );
 }
