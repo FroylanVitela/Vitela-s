@@ -11,6 +11,7 @@ import Home from './pages/Home';
 // El inicio se carga de inmediato; el resto de páginas solo cuando se visitan.
 const About = lazy(() => import('./pages/About'));
 const ProvisionalCatalog = lazy(() => import('./pages/ProvisionalCatalog'));
+const Gallery = lazy(() => import('./pages/Gallery'));
 const SizeGuides = lazy(() => import('./pages/SizeGuides'));
 const Contact = lazy(() => import('./pages/Contact'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -35,6 +36,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/catalog" element={<ProvisionalCatalog />} />
+            <Route path="/gallery" element={<Gallery />} />
             <Route path="/size-guides" element={<SizeGuides />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />

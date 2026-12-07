@@ -37,7 +37,10 @@ export const FAQ = [
       'Personalizamos playeras, sudaderas, tazas (de cerámica, mágicas y cónicas), termos y botellas, llaveros, placas y destapadores.',
       'También armamos kits de regalo para bodas, XV años, eventos corporativos y más.',
     ],
-    actions: [{ label: 'Ver catálogo', to: '/catalog' }],
+    actions: [
+      { label: 'Ver catálogo', to: '/catalog' },
+      { label: 'Ver trabajos', to: '/gallery' },
+    ],
   },
   {
     id: 'precios',
@@ -100,6 +103,16 @@ export const FAQ = [
       'Antes de imprimir te mandamos una muestra digital para que la apruebes.',
     ],
     actions: [{ label: 'Enviar mi diseño', whatsapp: 'Hola Vitela’s 👋, quiero enviarles mi diseño para un pedido.' }],
+  },
+  {
+    id: 'galeria',
+    label: 'Ver trabajos hechos',
+    keywords: ['galeria', 'trabajo', 'ejemplo', 'muestra de', 'portafolio', 'han hecho', 'hicieron', 'fotos de', 'ver fotos', 'como quedan', 'como queda', 'modelo', 'catalogo de diseno'],
+    answer: [
+      'Tenemos una galería con fotos de pedidos reales que ya entregamos: playeras, sudaderas, tazas y accesorios.',
+      'Si ves algo que te guste, mándanos la foto por WhatsApp y lo hacemos con tu diseño.',
+    ],
+    actions: [{ label: 'Ver galería', to: '/gallery' }],
   },
   {
     id: 'tecnicas',

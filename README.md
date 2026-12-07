@@ -63,6 +63,9 @@ Vitela-s/
     ├── public/               ← se copia tal cual al sitio: catalog.pdf, favicon, og-image
     ├── media/                ← originales de imágenes. NO se despliega ni se importa
     │   ├── originales/
+    │   │   ├── facebook/     ← 752 fotos de productos reales y mockups sacadas de la página de
+    │   │   │                    Facebook, por categoría (playeras, tazas, sudaderas, ...).
+    │   │   │                    De aquí salen las fotos de la galería y de las categorías.
     │   │   └── stock/        ← fotos de banco CC0 + CREDITOS.md (origen de todo lo de terceros)
     │   └── tools/            ← script para quitar fondos (bgeraser.py)
     ├── scripts/
@@ -73,24 +76,30 @@ Vitela-s/
         ├── theme.css         ← sistema de diseño: variables, botones, tarjetas, rejillas
         ├── App.css           ← estilos de cada sección del sitio
         ├── assets/           ← imágenes optimizadas (las genera `npm run images`)
+        │   ├── galeria/      ← fotos de trabajos, dos tamaños por foto (ver `data/works.js`)
         │   └── ilustraciones/ ← dibujos SVG de encabezados (Open Doodles, CC0)
         ├── config/
         │   ├── socials.js    ← WhatsApp, teléfono y redes. ÚNICO lugar con datos de contacto
         │   ├── nav.js        ← enlaces del menú (navbar, menú móvil y footer)
         │   └── faq.js        ← preguntas y respuestas del asistente (chatbot)
-        ├── components/       ← NavBar, Footer, Icon, WhatsAppLink, WhatsAppButton, ChatBot
+        ├── components/       ← NavBar, Footer, Icon, WhatsAppLink, WhatsAppButton, ChatBot,
+        │                        WorkGrid y Lightbox (rejilla de trabajos y visor de fotos)
         ├── hooks/            ← usePageTitle
         ├── pages/            ← una página por ruta
-        ├── data/products.js  ← productos y precios (lo usa el catálogo en desarrollo)
-        └── utils/            ← format.js (moneda), faqMatch.js (elige la respuesta del asistente)
+        ├── data/
+        │   ├── works.js      ← LISTA DE LA GALERÍA: qué foto, de qué original y su descripción
+        │   └── products.js   ← productos y precios (lo usa el catálogo en desarrollo)
+        └── utils/            ← format.js (moneda), faqMatch.js (elige la respuesta del
+                                 asistente), workImages.js (URLs de las fotos de la galería)
 ```
 
 ## Páginas
 
 | Ruta | Archivo | Contenido |
 | --- | --- | --- |
-| `/` | `pages/Home.jsx` | Hero con carrusel, categorías, trabajos realizados, servicios |
+| `/` | `pages/Home.jsx` | Hero con carrusel, categorías, trabajos realizados (8 fotos), servicios |
 | `/catalog` | `pages/ProvisionalCatalog.jsx` | Catálogo en PDF: visor en escritorio, botones abrir/descargar en celular |
+| `/gallery` | `pages/Gallery.jsx` | Galería de trabajos entregados, con filtros por producto y visor de fotos |
 | `/size-guides` | `pages/SizeGuides.jsx` | Guías de tallas, se amplían al tocarlas |
 | `/about` | `pages/About.jsx` | Historia, técnicas, proceso de pedido |
 | `/contact` | `pages/Contact.jsx` | WhatsApp, teléfono, Facebook, Instagram |
@@ -120,7 +129,8 @@ No lo borres ni lo des por terminado; todavía no se muestra al público:
 `components/ChatBot.jsx`, presente en todas las páginas (botón negro sobre el de WhatsApp).
 **No usa IA ni servidor:** compara la pregunta con palabras clave (`config/faq.js`,
 lógica en `utils/faqMatch.js`) y responde con textos ya escritos. Si no encuentra
-respuesta, ofrece seguir por WhatsApp con la pregunta ya escrita.
+respuesta, ofrece seguir por WhatsApp con la pregunta ya escrita. Son 12 temas; el de
+"Ver trabajos hechos" lleva a `/gallery`.
 
 - Responde **solo con datos confirmados del negocio**. Horarios, dirección del taller y
   costo de envío no están confirmados: el asistente manda a WhatsApp para eso. Cuando
@@ -141,6 +151,10 @@ El sistema vive en `src/theme.css`. Antes de escribir CSS nuevo, revisa si ya ex
 - **Piezas listas:** `.container`, `.section`, `.section-alt`, `.section-head`, `.grid`
   (`.grid-2/3/4`), `.card`, `.btn` (`.btn-primary`, `.btn-outline`, `.btn-ghost`),
   `.eyebrow`, `.lead`, `.link-arrow`, `.icon-badge`, `.check-list`, `.split`, `.cta-band`.
+  Para fotos de trabajos: `.work-grid` (rejilla cuadrada con descripción al pie y lupa),
+  `.filter-row` + `.chip` (filtros) y `.lightbox` (visor a pantalla completa).
+- **Fotos de trabajos:** se muestran con `<WorkGrid works={...} />`, que ya incluye el visor
+  (`Lightbox`): teclas Esc y flechas, bloqueo del scroll de fondo y foco atrapado dentro.
 - **Íconos:** `<Icon name="..." />` (`components/Icon.jsx`). No uses emojis como íconos.
   Son de Lucide (lucide.dev) y los logotipos de marca de Simple Icons; para agregar uno,
   copia su SVG de esos sitios a `Icon.jsx`. No mezcles otros estilos de íconos.
@@ -180,6 +194,26 @@ Para agregar o cambiar una imagen:
 
 Las imágenes que no están al inicio de la página llevan `loading="lazy"`.
 
+**Galería de trabajos.** Las fotos de `/gallery` y de "Trabajos realizados" del inicio NO
+van en `JOBS`: se listan en `src/data/works.js` y el script les genera dos tamaños en
+`src/assets/galeria/` (`<nombre>.webp`, recorte cuadrado de 520 px para la rejilla, y
+`<nombre>-lg.webp`, foto completa de 1100 px para el visor). Para agregar un trabajo basta
+con una línea en `works.js` y `npm run images`.
+
+Las fotos que el sitio recorta (categorías, técnicas, galería) se generan ya recortadas
+(`crop: [ancho, alto]` en `JOBS`), para no mandar píxeles que nunca se ven.
+
+**Fotos propias de Facebook.** `media/originales/facebook/<categoría>/` tiene las fotos de la
+página de Facebook del negocio que muestran un producto: fotos reales y mockups (estos llevan
+`-mockup` al final del nombre). No incluye diseños planos sin producto ni fotos con datos
+personales de clientes. Categorías: `playeras` (586), `tazas` (140), `sudaderas` (11),
+`llaveros-placas` (7), `otros` (5: posavasos y frazada), `vidrio-tequileros` (2), `acero` (1).
+Son las primeras 816 de 5,734 fotos de la página; el resto aún no está clasificado. Para usar
+una en el sitio, sigue los pasos de arriba: nunca se importan directo.
+
+Al elegir una foto para el sitio: que sea producto real ya entregado (no mockup), enfocado y
+**sin caras ni datos personales de clientes**.
+
 ## Tareas frecuentes
 
 | Quiero… | Qué hacer |
@@ -188,7 +222,9 @@ Las imágenes que no están al inicio de la página llevan `loading="lazy"`.
 | Cambiar WhatsApp, teléfono o redes | `src/config/socials.js` |
 | Cambiar el menú | `src/config/nav.js` |
 | Cambiar o agregar respuestas del asistente | `src/config/faq.js` (instrucciones al inicio del archivo) |
-| Cambiar fotos del carrusel o de "Trabajos realizados" | Listas `SLIDES` y `WORKS` en `pages/Home.jsx` |
+| Cambiar fotos del carrusel del inicio | Lista `SLIDES` en `pages/Home.jsx` |
+| Agregar o quitar fotos de la galería | `src/data/works.js` y luego `npm run images` |
+| Cambiar qué fotos salen en "Trabajos realizados" | Lista `HOME_WORKS` en `src/data/works.js` |
 | Agregar una guía de tallas | Lista `GUIDES` en `pages/SizeGuides.jsx` |
 | Cambiar título o descripción para Google y redes | `vitelas/client/index.html` |
 | Cambiar colores o tipografía | Variables al inicio de `src/theme.css` |
@@ -203,11 +239,15 @@ redirigen a `index.html` porque es una SPA.
 
 - [ ] Confirmar las cifras de "Nosotros" (5+ años, 1000+ clientes, 5000+ productos) con datos reales.
 - [ ] Reemplazar el catálogo en PDF por el catálogo en HTML (`pages/Catalog.jsx`): es más
-      rápido y cómodo en celular. Requiere fotos propias y precios verificados.
+      rápido y cómodo en celular. Requiere fotos propias y precios verificados. Las fotos de
+      `media/originales/facebook/` ya sirven para varios productos.
 - [ ] Agregar dirección del taller, horario y mapa en Contacto.
-- [ ] Fotos reales de trabajos entregados para la galería del inicio.
-- [ ] Reemplazar las fotos de banco (`categoria-*`, `producto-*`, `promesa-*.webp`) por
-      fotos propias: hoy no muestran productos de Vitela's.
+- [ ] Clasificar el resto de las fotos de Facebook (quedan ~4,900 de 5,734) y ampliar la
+      galería: hoy tiene 47 trabajos, faltan más de sudaderas, termos y llaveros.
+- [ ] Reemplazar las fotos de banco que quedan (`producto-kits`, `promesa-*.webp`) por fotos
+      propias: son las únicas que ya no muestran productos de Vitela's.
+- [ ] Carrusel del inicio: hoy son renders de producto sobre fondo transparente. Valorar
+      cambiarlos por fotos reales (habría que unificar el estilo de la sección).
 - [ ] Confirmar horario, dirección del taller y costo de envío, y agregarlos al asistente.
 - [ ] Definir el dominio final y agregar `sitemap.xml` y la URL absoluta de `og:image`.
 - [ ] Decidir si el Estudio de diseño 3D se publica.
@@ -216,6 +256,16 @@ redirigen a `index.html` porque es una SPA.
 
 Lo más reciente arriba. Una línea por cambio relevante.
 
+- **2026-12-06** — Fotos propias en todo el sitio. Nueva página **Galería** (`/gallery`) con
+  47 trabajos entregados, filtros por producto y visor a pantalla completa (`WorkGrid` y
+  `Lightbox`). La lista vive en `src/data/works.js` y `npm run images` genera sus dos tamaños
+  en `src/assets/galeria/`. El inicio muestra 8 de esas fotos en "Trabajos realizados"; las
+  tarjetas de categorías del inicio y de "Lo que creamos" y las técnicas (DTF y sublimación)
+  de Nosotros ya usan fotos propias en lugar de fotos de banco. Nuevo tema "Ver trabajos
+  hechos" en el asistente y enlace "Galería" en el menú.
+
+- **2026-12-06** — Originales de fotos propias: 752 fotos de productos reales y mockups de
+  la página de Facebook en `media/originales/facebook/<categoría>/`. Aún no se usan en el sitio.
 - **2026-11-22** — Asistente de preguntas frecuentes (chatbot sin IA ni servidor) en todas
   las páginas: 11 temas, sugerencias rápidas, respuesta a preguntas escritas por palabras
   clave y paso a WhatsApp cuando no sabe. Nosotros: tarjetas con foto en "¿A qué nos

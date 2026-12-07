@@ -3,15 +3,15 @@ import Icon from '../components/Icon';
 import WhatsAppLink from '../components/WhatsAppLink';
 import usePageTitle from '../hooks/usePageTitle';
 import ilustracion from '../assets/ilustraciones/nosotros.svg';
-// Técnicas: trabajos reales de Vitela's
-import fotoDtf from '../assets/trabajo-playera-azteca.webp';
-import fotoSublimacion from '../assets/hero-taza-color.webp';
-// Productos y promesa: fotos de banco provisionales (CC0, ver media/originales/stock/CREDITOS.md)
+// Técnicas y productos: fotos propias de trabajos entregados
+import fotoDtf from '../assets/tecnica-dtf.webp';
+import fotoSublimacion from '../assets/tecnica-sublimacion.webp';
 import fotoPlayeras from '../assets/categoria-playeras.webp';
 import fotoSudaderas from '../assets/categoria-sudaderas.webp';
 import fotoTazas from '../assets/categoria-tazas.webp';
-import fotoTermos from '../assets/categoria-accesorios.webp';
 import fotoLlaveros from '../assets/producto-llaveros.webp';
+import fotoBebidas from '../assets/categoria-accesorios.webp';
+// Lo que todavía es foto de banco (CC0, ver media/originales/stock/CREDITOS.md)
 import fotoKits from '../assets/producto-kits.webp';
 import fotoCalidad from '../assets/promesa-calidad.webp';
 import fotoComunicacion from '../assets/promesa-comunicacion.webp';
@@ -39,8 +39,6 @@ const TECHNIQUES = [
   {
     icon: 'droplet',
     photo: fotoSublimacion,
-    // Producto sin fondo: se muestra completo, no recortado
-    product: true,
     title: 'Sublimación',
     text: 'La tinta se fusiona con el recubrimiento del producto. Ideal para tazas, termos y accesorios.',
     points: [
@@ -56,8 +54,8 @@ const PRODUCTS = [
   { icon: 'shirt', photo: fotoPlayeras, title: 'Playeras', text: 'Con técnica DTF o sublimadas, en varios colores y tallas.' },
   { icon: 'hoodie', photo: fotoSudaderas, title: 'Sudaderas', text: 'Con capucha o lisas. Ideales para eventos, familias y empresas.' },
   { icon: 'mug', photo: fotoTazas, title: 'Tazas', text: 'Sublimadas a todo color. El regalo que nunca falla.' },
-  { icon: 'bottle', photo: fotoTermos, title: 'Termos y botellas', text: 'De acero y aluminio, con tu diseño.' },
-  { icon: 'key', photo: fotoLlaveros, title: 'Llaveros', text: 'Llaveros, placas y destapadores en cualquier forma.' },
+  { icon: 'bottle', photo: fotoBebidas, title: 'Termos, vidrio y posavasos', text: 'Termos de acero, tarros, tequileros y posavasos con tu diseño.' },
+  { icon: 'key', photo: fotoLlaveros, title: 'Llaveros y placas', text: 'Llaveros, placas para mascotas y destapadores en cualquier forma.' },
   { icon: 'gift', photo: fotoKits, title: 'Kits de regalo', text: 'Paquetes para bodas, XV años, eventos corporativos y más.' },
 ];
 
@@ -171,6 +169,11 @@ export default function About() {
               <PhotoCard key={p.title} {...p} />
             ))}
           </div>
+          <p className="section-foot">
+            <Link to="/gallery" className="link-arrow">
+              Ver fotos de trabajos entregados <Icon name="arrow" size={16} />
+            </Link>
+          </p>
         </div>
       </section>
 

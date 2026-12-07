@@ -2,20 +2,16 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
 import WhatsAppLink from '../components/WhatsAppLink';
+import WorkGrid from '../components/WorkGrid';
 import usePageTitle from '../hooks/usePageTitle';
+import { WORKS, HOME_WORKS } from '../data/works';
 
 import heroSudadera from '../assets/hero-sudadera.webp';
 import heroTazaBlanca from '../assets/hero-taza-blanca.webp';
 import heroTazaCorazon from '../assets/hero-taza-corazon.webp';
 import heroTazaColor from '../assets/hero-taza-color.webp';
-import playeraCharro from '../assets/trabajo-playera-charro.webp';
-import playeraAzteca from '../assets/trabajo-playera-azteca.webp';
-import playeraCatrina from '../assets/trabajo-playera-catrina.webp';
-import playeraGuerrero from '../assets/trabajo-playera-guerrero.webp';
-import tazaMagica from '../assets/trabajo-taza-magica.webp';
-import tazaConica from '../assets/trabajo-taza-conica.webp';
 import logo from '../assets/logo.webp';
-// Fotos de banco provisionales (CC0); ver media/originales/stock/CREDITOS.md
+// Fotos propias de productos entregados (ver media/originales/facebook/)
 import catPlayeras from '../assets/categoria-playeras.webp';
 import catSudaderas from '../assets/categoria-sudaderas.webp';
 import catTazas from '../assets/categoria-tazas.webp';
@@ -33,21 +29,11 @@ const CATEGORIES = [
   { name: 'Playeras', icon: 'shirt', photo: catPlayeras, desc: 'Algodón, deportivas y sublimadas' },
   { name: 'Sudaderas', icon: 'hoodie', photo: catSudaderas, desc: 'Con capucha o lisas, unisex' },
   { name: 'Tazas', icon: 'mug', photo: catTazas, desc: 'Cerámica, mágicas y cónicas' },
-  { name: 'Accesorios', icon: 'key', photo: catAccesorios, desc: 'Termos, llaveros y placas' },
+  { name: 'Accesorios', icon: 'key', photo: catAccesorios, desc: 'Posavasos, llaveros y placas' },
 ];
 
-// `photo: true` = fotografía con fondo propio (se recorta para llenar el cuadro);
-// el resto son productos sin fondo y se muestran completos.
-const WORKS = [
-  { src: playeraCharro, alt: 'Playera negra con estampado de traje de charro', photo: true },
-  { src: heroTazaCorazon, alt: 'Taza con asa de corazón personalizada' },
-  { src: playeraAzteca, alt: 'Playera negra con estampado de calendario azteca', photo: true },
-  { src: tazaMagica, alt: 'Taza mágica con el texto “Tu diseño aquí”' },
-  { src: heroSudadera, alt: 'Sudadera blanca con estampado personalizado' },
-  { src: playeraCatrina, alt: 'Playera negra con estampado de catrina', photo: true },
-  { src: tazaConica, alt: 'Tazas cónicas con diseños personalizados' },
-  { src: playeraGuerrero, alt: 'Playera negra con estampado de guerrero azteca', photo: true },
-];
+// Selección de la galería para la portada (los nombres, en src/data/works.js)
+const HOME_GALLERY = HOME_WORKS.map((name) => WORKS.find((w) => w.name === name)).filter(Boolean);
 
 const SERVICES = [
   {
@@ -174,18 +160,12 @@ export default function Home() {
         <div className="container">
           <header className="section-head">
             <h2>Trabajos realizados</h2>
-            <p>Cada diseño es único, como cada cliente.</p>
+            <p>Pedidos reales que ya entregamos. Toca una foto para verla en grande.</p>
           </header>
-          <div className="works-grid">
-            {WORKS.map((w) => (
-              <figure key={w.alt} className={`work ${w.photo ? 'is-photo' : ''}`}>
-                <img src={w.src} alt={w.alt} loading="lazy" decoding="async" />
-              </figure>
-            ))}
-          </div>
+          <WorkGrid works={HOME_GALLERY} />
           <p className="section-foot">
-            <Link to="/catalog" className="link-arrow">
-              Ver catálogo completo <Icon name="arrow" size={16} />
+            <Link to="/gallery" className="link-arrow">
+              Ver los {WORKS.length} trabajos <Icon name="arrow" size={16} />
             </Link>
           </p>
         </div>
